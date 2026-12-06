@@ -1,0 +1,209 @@
+/* styles.css – Diagramläsaren (papper + en accent, familjens språk) */
+:root {
+  --papper: #FBF7EF;
+  --bläck: #2C2A26;
+  --accent: #2A6F7F;
+  --accent-mörk: #1F5561;
+  --guld: #E8B94A;
+  --linje: rgba(44, 42, 38, 0.14);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--papper); color: var(--bläck);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+body { touch-action: manipulation; }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+.sr {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- startskärm (rullar internt, vuxentexten ligger under viken) ---------- */
+#startskarm {
+  position: fixed; inset: 0; z-index: 10;
+  background: var(--papper);
+  overflow-y: auto;
+}
+.startinre {
+  max-width: 660px; margin: 0 auto;
+  padding: 28px 20px 40px;
+  padding-left: calc(20px + env(safe-area-inset-left));
+  text-align: center;
+}
+#startkotte { width: 120px; margin: 0 auto 8px; }
+#startkotte svg, #kotteRuta svg, #rutaKotte svg { width: 100%; height: auto; display: block; }
+h1 { font-size: 34px; margin: 6px 0 10px; }
+.starttext { font-size: 19px; line-height: 1.45; margin: 8px 0; }
+.starttext.liten { font-size: 16px; color: #6B675F; }
+.play {
+  display: inline-block; margin: 14px 0 4px;
+  min-width: 220px; min-height: 64px;
+  font-size: 26px; font-weight: 700;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 999px; cursor: pointer;
+}
+.play:active { background: var(--accent-mörk); }
+.larare {
+  margin-top: 26px; text-align: left;
+  border-top: 2px solid var(--linje); padding-top: 14px;
+}
+.larare h2 { font-size: 18px; }
+.larare p { font-size: 16px; line-height: 1.5; }
+.rost { font-size: 14px; color: #6B675F; }
+.version { font-size: 13px; color: #6B675F; }
+
+/* ---------- HUD (Kottens hörn hålls tomt) ---------- */
+#hud {
+  height: 56px; display: flex; align-items: center; gap: 12px;
+  padding: 0 14px 0 calc(92px + env(safe-area-inset-left));
+}
+#hud button {
+  min-width: 44px; min-height: 44px;
+  border: 2px solid var(--accent); border-radius: 12px;
+  background: #fff; font-size: 20px; font-weight: 700; cursor: pointer;
+}
+#nivaKnapp { padding: 0 14px; }
+#ljud { padding: 0 8px; }
+.stjarna { color: var(--guld); font-size: 24px; }
+#stjarnText { font-size: 22px; font-weight: 700; }
+
+/* ---------- spelplanen ---------- */
+#spel {
+  height: calc(100% - 56px);
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 6px 16px 6px calc(16px + env(safe-area-inset-left));
+  overflow: hidden;
+}
+#tema { margin: 0; font-size: 18px; color: #6B675F; }
+#fraga { margin: 0; font-size: clamp(22px, 3.4vh, 30px); line-height: 1.2; }
+#yta {
+  flex: 1 1 auto; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* diagram */
+.diagram { display: flex; align-items: flex-end; width: 100%; max-width: 860px; }
+.axel {
+  display: flex; flex-direction: column; justify-content: space-between;
+  align-items: flex-end; text-align: right;
+  height: clamp(120px, 32vh, 300px);
+  padding: 0 6px 0 0; font-size: 18px; color: #6B675F;
+  align-self: flex-end;
+}
+.plan {
+  flex: 1; display: flex; align-items: flex-end;
+  height: clamp(120px, 32vh, 300px);
+  border-left: 2px solid var(--linje);
+}
+.stapel {
+  flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+  background: none; border: none; padding: 0 4px; cursor: pointer;
+  min-width: 0; height: 100%;
+}
+.pelare {
+  position: relative; display: block;
+  width: 66%; max-width: 130px; margin: 0 auto;
+  height: calc(100% - 40px);
+  background-image: repeating-linear-gradient(to top,
+    var(--linje) 0 1px, transparent 1px 10%);
+  border-top: 1px solid var(--linje);
+}
+.fyll {
+  position: absolute; left: 0; right: 0; bottom: 0; display: block;
+  background: var(--accent); border-radius: 8px 8px 0 0;
+  transition: height .35s ease;
+}
+.antal {
+  position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+  font-size: 19px; font-weight: 700; color: var(--bläck);
+  background: var(--papper); border-radius: 6px; padding: 0 4px;
+}
+.etikett {
+  display: block; padding: 4px 2px 0;
+  font-size: clamp(17px, 2.4vh, 21px); font-weight: 600;
+  text-align: center; min-height: 34px;
+}
+.stapel:active .fyll { background: var(--accent-mörk); }
+
+/* tabell */
+.tabell {
+  border-collapse: collapse; background: #fff;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 0 var(--linje);
+  font-size: 20px;
+}
+.tabell th, .tabell td { padding: 7px 18px; text-align: left; }
+.tabell th { background: var(--accent); color: #fff; font-weight: 700; }
+.tabell td:last-child { font-weight: 700; }
+.tabell tbody tr:nth-child(even) { background: #F3EEE4; }
+
+/* svarsrad */
+#svar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px; flex: 0 0 auto;
+}
+.kort {
+  min-height: 44px; padding: 8px;
+  background: #fff; border: 3px solid var(--accent);
+  border-radius: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.kort:active { background: #EAF2F4; }
+.kort.siffra { min-height: 92px; font-size: 42px; font-weight: 800; }
+.kort.ratt { border-color: var(--guld); background: #FCF3DC; }
+.kort.puls, .stapel.puls { outline: 4px solid var(--guld); outline-offset: 2px; animation: pulsP 1s ease-in-out infinite; }
+@keyframes pulsP {
+  0%, 100% { outline-color: rgba(232, 185, 74, 1); }
+  50% { outline-color: rgba(232, 185, 74, 0.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kort.puls, .stapel.puls { animation: none; }
+  .fyll { transition: none; }
+}
+
+/* miniatyrdiagram och miniatyrtabell i svarskorten */
+.diagram.mini { width: 100%; }
+.diagram.mini .plan { height: 96px; border-left: 1px solid var(--linje); }
+.diagram.mini .stapel { padding: 0 2px; }
+.diagram.mini .pelare { width: 70%; max-width: none; height: calc(100% - 26px); }
+.diagram.mini .fyll { border-radius: 4px 4px 0 0; }
+.diagram.mini .etikett { font-size: 16px; min-height: 22px; padding: 2px; }
+.diagram.mini .antal { font-size: 15px; top: -20px; }
+.tabell.mini { font-size: 18px; }
+.tabell.mini th, .tabell.mini td { padding: 3px 10px; }
+
+/* återkoppling */
+#fb {
+  flex: 0 0 auto; min-height: 78px;
+  display: flex; align-items: center; gap: 10px;
+}
+#kotteRuta { width: 64px; flex: 0 0 64px; }
+#fbText { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; }
+
+/* slutruta – ogenomskinlig och över allt */
+#ruta {
+  position: fixed; inset: 0; z-index: 20;
+  background: var(--papper);
+  display: flex; align-items: center; justify-content: center;
+}
+.ruteinre { text-align: center; padding: 24px; max-width: 560px; }
+#rutaKotte { width: 130px; margin: 0 auto; }
+#rutaText { font-size: 26px; font-weight: 700; margin: 10px 0 4px; }
+#rutaStjarn { font-size: 30px; color: var(--guld); font-weight: 800; margin: 0 0 14px; }
+#rutaKnapp {
+  min-width: 140px; min-height: 64px;
+  font-size: 26px; font-weight: 700;
+  background: var(--accent); color: #fff; border: none; border-radius: 999px; cursor: pointer;
+}
+
+/* smala skärmar */
+@media (max-width: 700px) {
+  .tabell th, .tabell td { padding: 5px 12px; }
+  .tabell { font-size: 19px; }
+  #hud { padding-left: calc(88px + env(safe-area-inset-left)); }
+}
