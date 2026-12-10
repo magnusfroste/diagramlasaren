@@ -202,11 +202,11 @@ function svar(kandidat, knapp) {
     tala(r.rattText);
     uppdateraHud();
     skicka('round_done', Math.round(100 * Object.keys(S.klara).length / 15));
-    if (alltKlart()) {
-      timer = setTimeout(avsluta, 2200);
-    } else {
-      timer = setTimeout(nastaUppgift, 2000);
-    }
+    /* vidare först när rösten har läst klart, och bara om barnet är kvar på samma uppgift */
+    const gaVidare = alltKlart() ? avsluta : nastaUppgift;
+    timer = setTimeout(function () {
+      window.__rostNar(function () { if (S.uppg === r && S.fas === 'klar') gaVidare(); });
+    }, alltKlart() ? 2200 : 2000);
   } else {
     S.forsok += 1;
     pip(220, 0.16, 'triangle');
